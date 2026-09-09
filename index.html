@@ -365,6 +365,97 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(180deg,var(--card
 .how-box-title{font-weight:600;font-size:12.5px;color:var(--text);margin-bottom:5px;display:flex;align-items:center;gap:6px;}
 .how-box p{font-size:12.5px;color:var(--text2);line-height:1.65;}
 .how-box code{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--gold);}
+
+/* ══════════════════════════════════════════
+   STUDY TRACK — the cohort's shared study log
+   ══════════════════════════════════════════ */
+:root{
+  --st:#d33a22;--st2:#ff7a4d;
+  --st-bg:#fff4f0;--st-bg2:#ffe8e0;--st-border:#f3bda9;
+}
+[data-theme="dark"]{
+  --st:#ff8a5c;--st2:#ffb08c;
+  --st-bg:#22100a;--st-bg2:#2d160c;--st-border:#7c3a20;
+}
+.st-mark{width:22px;height:22px;flex-shrink:0;display:inline-block;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23FF7A4D'/%3E%3Cstop offset='1' stop-color='%23E8402A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Crect x='7.5' y='10' width='17' height='12' rx='6' fill='none' stroke='%23fff' stroke-opacity='.38' stroke-width='2.4'/%3E%3Cpath d='M13.5 10h5a6 6 0 0 1 6 6' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='24.5' cy='16' r='2.9' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;}
+.st-mark.sm{width:17px;height:17px;}
+.st-mark.lg{width:30px;height:30px;}
+.st-mark.xl{width:34px;height:34px;}
+
+.st-topbtn{background:linear-gradient(135deg,#ff7a4d,#e8402a);border:1px solid rgba(255,255,255,.22);color:#fff;font-family:'Inter',sans-serif;font-size:12px;font-weight:650;text-decoration:none;display:inline-flex;align-items:center;gap:6px;border-radius:7px;padding:5px 11px;transition:filter .2s,transform .15s;}
+.st-topbtn:hover{filter:brightness(1.09);transform:translateY(-1px);}
+@media(max-width:620px){
+  .st-topbtn-label{display:none;}
+  .st-topbtn{padding:5px 8px;}
+  /* Make room for it: the topbar was already tight at phone width. */
+  .logo-text{white-space:nowrap;}
+  .save-ind span{display:none;}
+  .topbar-right{gap:6px;}
+  .theme-btn{padding:5px 8px;}
+}
+
+.st-banner{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(135deg,var(--st-bg),var(--st-bg2));border:1.5px solid var(--st-border);border-left:4px solid var(--st);border-radius:9px;padding:14px 16px;max-width:720px;margin-top:11px;}
+.st-banner-body{flex:1;min-width:0;}
+.st-eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--st);margin-bottom:5px;}
+.st-banner h3{font-family:'Inter',sans-serif;font-size:15.5px;font-weight:750;color:var(--text);margin-bottom:5px;line-height:1.35;}
+.st-banner p{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:11px;}
+.st-banner p strong,.st-plug-body strong{color:var(--text);}
+
+.st-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(135deg,#ff7a4d,#e8402a);color:#fff;border:none;border-radius:9px;padding:10px 17px;font-family:'Inter',sans-serif;font-size:13.5px;font-weight:700;text-decoration:none;cursor:pointer;transition:filter .2s,transform .15s,box-shadow .2s;}
+.st-btn:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 8px 22px rgba(232,64,42,.26);}
+.st-btn:active{transform:translateY(0);}
+.st-btn.big{padding:15px 24px;font-size:15.5px;width:100%;}
+.st-btn.ghost{background:transparent;border:1.5px solid var(--st-border);color:var(--st);}
+.st-btn.ghost:hover{background:var(--st-bg);box-shadow:none;}
+.st-btn-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;}
+.st-fine{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text3);margin-top:9px;line-height:1.8;}
+
+.st-hero{background:linear-gradient(140deg,#11151b 0%,#2c1710 52%,#6b2a14 100%);border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:30px 28px;margin-bottom:14px;box-shadow:var(--shadow-md);}
+.st-hero-brand{display:flex;align-items:center;gap:11px;margin-bottom:16px;flex-wrap:wrap;}
+.st-hero-name{font-weight:750;font-size:14px;color:#fff;letter-spacing:.2px;}
+.st-hero-sub{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#c2a79c;margin-top:2px;}
+.st-hero-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#ffb59a;border:1px solid rgba(255,181,154,.4);border-radius:20px;padding:3px 10px;display:inline-flex;align-items:center;gap:6px;}
+.st-live{width:6px;height:6px;border-radius:50%;background:#ff7a4d;animation:blink 1.4s infinite;}
+.st-hero h2{font-family:'Inter',sans-serif;font-size:clamp(25px,4.2vw,38px);font-weight:800;line-height:1.08;margin-bottom:11px;color:#fff;}
+.st-hero h2 em{font-style:normal;color:#ff9a72;}
+.st-hero p{font-size:14.5px;color:#e3d5cf;max-width:580px;line-height:1.7;margin-bottom:18px;}
+.st-hero .st-fine{color:#b39a91;}
+
+.st-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px;}
+@media(max-width:600px){.st-metrics{grid-template-columns:1fr;}}
+.st-metric{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:15px 17px;box-shadow:var(--shadow);}
+.st-metric-num{font-family:'Inter',sans-serif;font-size:27px;font-weight:800;color:var(--st);line-height:1.05;}
+.st-metric-lbl{font-size:12.5px;color:var(--text2);margin-top:5px;line-height:1.6;}
+
+.st-line{font-family:'Inter',sans-serif;font-size:17.5px;font-weight:750;color:var(--st);line-height:1.45;margin-bottom:8px;}
+
+.st-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+@media(max-width:600px){.st-grid{grid-template-columns:1fr;}}
+.st-feat{background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:13px 15px;}
+.st-feat-title{font-weight:700;font-size:13px;color:var(--text);margin-bottom:5px;display:flex;align-items:center;gap:7px;}
+.st-feat p{font-size:12.5px;color:var(--text2);line-height:1.65;}
+.st-feat p strong{color:var(--text);}
+.st-feat code{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--st);}
+
+.st-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;}
+@media(max-width:640px){.st-steps{grid-template-columns:1fr;}}
+.st-step{background:var(--card2);border:1px solid var(--border);border-radius:9px;padding:14px 16px;}
+.st-step-n{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;color:#fff;background:var(--st);border-radius:20px;padding:2px 9px;display:inline-block;margin-bottom:8px;}
+.st-step h4{font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.st-step p{font-size:12.5px;color:var(--text2);line-height:1.65;}
+.st-step p strong{color:var(--text);}
+
+.st-plug{display:flex;gap:13px;align-items:center;background:var(--st-bg);border:1px solid var(--st-border);border-left:4px solid var(--st);border-radius:9px;padding:13px 16px;margin:14px 0 0;flex-wrap:wrap;}
+.st-plug-body{flex:1;min-width:240px;font-size:12.8px;color:var(--text2);line-height:1.7;}
+.st-plug .st-btn{flex-shrink:0;}
+
+.st-dot{width:6px;height:6px;border-radius:50%;background:#e8402a;box-shadow:0 0 0 3px rgba(232,64,42,.16);flex-shrink:0;}
+.tab-btn{white-space:nowrap;}
+@media(max-width:700px){
+  .tabs{overflow-x:auto;scrollbar-width:none;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab-btn{flex:0 0 auto;padding:8px 12px;}
+}
 </style>
 </head>
 <body>
@@ -375,6 +466,7 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(180deg,var(--card
     <div class="logo-text">Knox <span>HSC 2026</span></div>
   </div>
   <div class="topbar-right">
+    <a class="st-topbtn" href="https://calculator26.github.io/studytrack/" target="_blank" rel="noopener" title="Study Track — the cohort's shared study log"><span class="st-mark sm"></span><span class="st-topbtn-label">Study Track</span></a>
     <div class="save-ind"><div class="save-dot" id="saveDot"></div><span id="saveText">All saved</span></div>
     <button class="theme-btn" onclick="shareLink()" id="shareBtn" aria-label="Copy a shareable link to your entries" title="Copy a shareable link to your entries">Share</button>
     <button class="theme-btn" onclick="resetAll()" id="resetBtn" aria-label="Clear all subjects and entries">Reset</button>
@@ -402,6 +494,20 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(180deg,var(--card
     <div class="collab-banner">
       <strong>Class of 2026 — collaborate to elevate.</strong> Use the <strong>WSA (Senior Academy Study Space)</strong> and the <a href="https://knoxnswedu.sharepoint.com/sites/ss-students-year-12/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2Fss%2Dstudents%2Dyear%2D12%2FShared%20Documents%2FYear%2012%20Shared%20Drive%20Folders&p=true&ga=1" target="_blank">Year 12 Shared OneDrive ↗</a> to pool notes, past papers and resources. The strongest cohorts don't compete against each other — they lift the whole average together.
     </div>
+
+    <div class="st-banner">
+      <span class="st-mark lg"></span>
+      <div class="st-banner-body">
+        <div class="st-eyebrow">New · built for the Knox cohort</div>
+        <h3>Study Track — see who's actually locked in.</h3>
+        <p>This calculator tells you what your rank is <em>worth</em>. <strong>Study Track</strong> is where you do something about it. The whole cohort logs real study — a timer, a streak, and one live leaderboard everyone can see. Hit start, do the block, and your hours land on the board next to everyone else's. <strong><span class="st-days">—</span> days until the first HSC paper.</strong> Log every one of them.</p>
+        <div class="st-btn-row">
+          <a class="st-btn" href="https://calculator26.github.io/studytrack/" target="_blank" rel="noopener">Join Study Track →</a>
+          <button type="button" class="st-btn ghost" onclick="goStudyTrack()">See what's in it</button>
+        </div>
+        <div class="st-fine">Free · nothing to install · about a minute to sign up</div>
+      </div>
+    </div>
   </div>
 
   <div class="tabs" role="tablist" aria-label="Calculator sections">
@@ -410,6 +516,7 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(180deg,var(--card
     <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-hsc" onclick="switchTab('hsc',this)">HSC → ATAR</button>
     <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-insights" onclick="switchTab('insights',this)">Insights</button>
     <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-timeline" onclick="switchTab('timeline',this)">Timeline</button>
+    <button class="tab-btn" id="stTabBtn" role="tab" aria-selected="false" aria-controls="tab-studytrack" onclick="switchTab('studytrack',this)"><span class="st-dot"></span>Study Track</button>
   </div>
 
   <!-- ══ CALCULATOR ══ -->
@@ -438,6 +545,11 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(180deg,var(--card
       <div class="card"><div class="sum-grid" id="sumGrid"></div></div>
       <div class="sec-label">Focus Areas</div>
       <div class="card" id="focusCard"></div>
+    </div>
+    <div class="st-plug">
+      <span class="st-mark lg"></span>
+      <div class="st-plug-body"><strong>A rank is an output — hours are the input.</strong> Nothing on this page moves unless you put the work in first. <strong>Study Track</strong> is where the cohort logs that work, on one live leaderboard. Find out where you actually sit.</div>
+      <a class="st-btn" href="https://calculator26.github.io/studytrack/" target="_blank" rel="noopener">Join Study Track →</a>
     </div>
   </div>
 
@@ -594,6 +706,12 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(180deg,var(--card
       </div>
     </div>
 
+    <div class="st-plug">
+      <span class="st-mark lg"></span>
+      <div class="st-plug-body"><strong>The gap between your KAM and your goal KAM is made of hours.</strong> Set the target here, then go and log the sessions that close it on <strong>Study Track</strong> — with the rest of the cohort watching the board.</div>
+      <a class="st-btn" href="https://calculator26.github.io/studytrack/" target="_blank" rel="noopener">Start logging →</a>
+    </div>
+
   </div>
 
   <!-- ══ INSIGHTS ══ -->
@@ -636,6 +754,12 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(180deg,var(--card
 
     <!-- ATAR estimate box — moved to bottom -->
     <div id="atarInsightBox" style="display:none;margin-top:14px"></div>
+
+    <div class="st-plug">
+      <span class="st-mark lg"></span>
+      <div class="st-plug-body"><strong>This table shows where Band 6s are hard to come by.</strong> Those are the subjects that need the hours — so track them properly. <strong>Study Track</strong> breaks each subject into areas, holds your target hours and current mark for each one, and shows the cohort what you've put in.</div>
+      <a class="st-btn" href="https://calculator26.github.io/studytrack/" target="_blank" rel="noopener">Join Study Track →</a>
+    </div>
   </div>
 
 
@@ -707,6 +831,11 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(180deg,var(--card
         </div>
       </div>
     </div>
+    <div class="st-plug">
+      <span class="st-mark lg"></span>
+      <div class="st-plug-body"><strong>"Mark needed" is a target, not a plan.</strong> The plan is hours on the right sections, week after week. Log them on <strong>Study Track</strong> and watch your own chain, your subject splits and the whole cohort's board fill in.</div>
+      <a class="st-btn" href="https://calculator26.github.io/studytrack/" target="_blank" rel="noopener">Join Study Track →</a>
+    </div>
   </div>
 
   <!-- ══ TIMELINE ══ -->
@@ -719,6 +848,11 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(180deg,var(--card
         <div class="cd-blocks" id="cdHsc"></div>
         <div class="cd-prog-track"><div class="cd-prog-fill" id="cdHscFill" style="width:0%"></div></div>
       </div>
+    </div>
+    <div class="st-plug" style="margin-bottom:14px">
+      <span class="st-mark lg"></span>
+      <div class="st-plug-body"><strong>That countdown only runs one way.</strong> <strong>Study Track</strong> is the other half of it — the record of what you did with the days while they ran down. Timer, streak, leaderboard, and your own HSC timetable pulled from NESA.</div>
+      <a class="st-btn" href="https://calculator26.github.io/studytrack/" target="_blank" rel="noopener">Join Study Track →</a>
     </div>
     <div class="card">
       <div class="card-title">2026 Knox Year 12 Calendar</div>
@@ -734,12 +868,181 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(180deg,var(--card
     </div>
   </div>
 
+  <!-- ══ STUDY TRACK ══ -->
+  <div id="tab-studytrack" class="tab-content" role="tabpanel">
+
+    <div class="st-hero">
+      <div class="st-hero-brand">
+        <span class="st-mark xl"></span>
+        <div style="flex:1">
+          <div class="st-hero-name">Study Track</div>
+          <div class="st-hero-sub">calculator26.github.io/studytrack</div>
+        </div>
+        <span class="st-hero-tag"><span class="st-live"></span>Live now</span>
+      </div>
+      <h2>Everyone's study.<br><em>One leaderboard.</em></h2>
+      <p>Your rank is the output. Hours are the input — and the only part of this you still control. Study Track puts the whole cohort's work on one board: who logged what, on which subject, for how long, today. Start a timer, do the block, write what you got done. It's on the board before you've closed the tab.</p>
+      <a class="st-btn big" href="https://calculator26.github.io/studytrack/" target="_blank" rel="noopener">Create your account — it takes a minute →</a>
+      <div class="st-fine">Free · works on your phone · <span class="st-days">—</span> days until the first HSC paper</div>
+    </div>
+
+    <div class="st-metrics">
+      <div class="st-metric">
+        <div class="st-metric-num"><span class="st-days">—</span></div>
+        <div class="st-metric-lbl">days left before the HSC starts. You can't add days. You can only decide what happens inside them.</div>
+      </div>
+      <div class="st-metric">
+        <div class="st-metric-num">~60s</div>
+        <div class="st-metric-lbl">from clicking the link to being on the leaderboard. Email, password, name, pick your subjects — done.</div>
+      </div>
+      <div class="st-metric">
+        <div class="st-metric-num">$0</div>
+        <div class="st-metric-lbl">free, no app, no subscription, no ads. Built by a Year 12 for this cohort, not by a company selling you something.</div>
+      </div>
+    </div>
+
+    <div class="sec-label">Why it works</div>
+    <div class="card">
+      <div class="st-line">"I studied heaps this week" is not a number. This is.</div>
+      <p style="font-size:13.5px;color:var(--text2);line-height:1.75">Everyone in Year 12 overestimates their own hours and underestimates everyone else's. Study Track replaces the vibe with the receipt — your real logged time, next to the cohort's, updated as it happens. It is the difference between <em>feeling</em> locked in and <em>being</em> locked in.</p>
+      <div class="st-grid">
+        <div class="st-feat">
+          <div class="st-feat-title">🏁 You can't argue with the board</div>
+          <p>Hours, sessions, average per day, longest day, goal-hit rate and streak — for every person, over today, 7 days, 30 days or all time. If you had a soft week, the board says so before anyone else does.</p>
+        </div>
+        <div class="st-feat">
+          <div class="st-feat-title">🟢 Someone is always going</div>
+          <p>The header shows <strong>who is on the track right now</strong>, live, with their clock running. Seeing three mates mid-session at 9pm is the cheapest motivation there is — and it works on you the same way you're working on them.</p>
+        </div>
+        <div class="st-feat">
+          <div class="st-feat-title">🔥 Streaks turn effort into habit</div>
+          <p>Set hours per weekday once. A goal of <code>0</code> is a rest day, and rest days never break a streak — so the plan stops punishing you for following it. The chain is what carries you to October.</p>
+        </div>
+        <div class="st-feat">
+          <div class="st-feat-title">⚔️ Comparison, used properly</div>
+          <p>Knox's internal ranks are decided inside this cohort — but the scaled marks aren't. A cohort that pulls harder together lifts <em>everyone's</em> result. Same idea as the shared drive: compete on effort, share everything else.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-label">What's in it</div>
+    <div class="card">
+      <div class="card-title">The whole feature list</div>
+      <div class="card-sub">Four tabs — Today, Crew, My stats, Setup. All of it free.</div>
+      <div class="st-grid">
+        <div class="st-feat">
+          <div class="st-feat-title">⏱️ A timer that survives you</div>
+          <p>Pick what you're working on and press start. It records <strong>real elapsed time</strong>, survives closing the tab, and turns your browser tab title into a live clock — <code>▶ 12:34 · Study Track</code>. Move around the app and a pill follows you with Pause and Finish on it.</p>
+        </div>
+        <div class="st-feat">
+          <div class="st-feat-title">🟢 Studying right now</div>
+          <p>Anyone with a timer running appears in the header as a bubble with a pulsing dot and their elapsed time. Updates in real time, and polls every 15 seconds on top of that, so the strip is never stale.</p>
+        </div>
+        <div class="st-feat">
+          <div class="st-feat-title">🏆 Podium and leaderboard</div>
+          <p>Top three on a podium, then the full board with a <strong>seven-day sparkline</strong> for each person. Switch the range between Today, 7 days, 30 days and all time — good weeks and consistent months both get their credit.</p>
+        </div>
+        <div class="st-feat">
+          <div class="st-feat-title">📈 The race and daily output</div>
+          <p>A cumulative race chart of the whole crew over your chosen range, plus every day stacked by person. You can see exactly where someone pulled ahead — and which week you let slide.</p>
+        </div>
+        <div class="st-feat">
+          <div class="st-feat-title">🥊 Head to head</div>
+          <p>Put any two people side by side, right down to the <strong>subject splits</strong>. Settle it properly: who has actually done more Maths this month.</p>
+        </div>
+        <div class="st-feat">
+          <div class="st-feat-title">📚 Your subjects, prefilled</div>
+          <p>Choose from the <strong>Knox subject list</strong> and the subject arrives with its 2026 HSC exam dates and syllabus sections already in. English Advanced brings the four modules; Physics brings modules 5–8. Rename, delete or add anything — it's a starting point, not a rule.</p>
+        </div>
+        <div class="st-feat">
+          <div class="st-feat-title">📅 Your HSC timetable</div>
+          <p>Every written paper for <em>your</em> subjects, in date order with real start and finish times, from the official <strong>NESA 2026 timetable</strong>. Papers you've already sat grey out. Submission and performance courses are called out rather than dropped.</p>
+        </div>
+        <div class="st-feat">
+          <div class="st-feat-title">🎯 Goals, per weekday</div>
+          <p>Set hours per day of the week once, override any individual day, and watch a colour-coded chain fill in by how much of each day's goal you hit. Click any day in the chain to log against it.</p>
+        </div>
+        <div class="st-feat">
+          <div class="st-feat-title">📝 Notes the whole crew reads</div>
+          <p>No pointless "mode" dropdown. You write what you actually did — <em>"Section II under time, 33/40, marketing was the weak one"</em> — and everyone can read it. That's how the cohort finds out which questions are worth doing.</p>
+        </div>
+        <div class="st-feat">
+          <div class="st-feat-title">📊 Stats worth reading</div>
+          <p>Hours by subject and by area against your own <strong>target hours</strong>, the <strong>mark you currently score</strong> in each area, best day, goal-hit rate, and every session you've ever logged. Click anyone's name for the same view of theirs.</p>
+        </div>
+        <div class="st-feat">
+          <div class="st-feat-title">📱 Built for a phone</div>
+          <p>Not "survives" a phone — built for one. Modals become bottom sheets, buttons are thumb-sized, and nothing zooms when you tap a field. Log a session on the bus home.</p>
+        </div>
+        <div class="st-feat">
+          <div class="st-feat-title">📥 Import and export</div>
+          <p>Already tracking somewhere? Bring in a JSON backup or a CSV of <code>date, subject, area, minutes, note</code> and missing subjects are created for you. Export any time — it's your data.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-label">Getting on the board</div>
+    <div class="card">
+      <div class="st-steps">
+        <div class="st-step">
+          <div class="st-step-n">STEP 1</div>
+          <h4>Make an account</h4>
+          <p>Email, password, display name. Then pick a profile picture and a colour — that colour is you on every chart from then on.</p>
+        </div>
+        <div class="st-step">
+          <div class="st-step-n">STEP 2</div>
+          <h4>Add your subjects</h4>
+          <p>Pull them from the Knox list, then break each one into the <strong>areas</strong> you actually revise — modules, paper sections, practice essays. Set your hours per weekday.</p>
+        </div>
+        <div class="st-step">
+          <div class="st-step-n">STEP 3</div>
+          <h4>Press start</h4>
+          <p>Do the block. Say what you got done when the timer stops. You're on the leaderboard, the activity feed and the live strip <strong>immediately</strong>.</p>
+        </div>
+      </div>
+      <div style="margin-top:14px">
+        <a class="st-btn big" href="https://calculator26.github.io/studytrack/" target="_blank" rel="noopener">Sign up and log your first session →</a>
+      </div>
+    </div>
+
+    <div class="sec-label">Straight up</div>
+    <div class="card">
+      <div class="card-title">Before you sign up</div>
+      <div class="st-grid">
+        <div class="st-feat">
+          <div class="st-feat-title">👀 Everyone sees everything</div>
+          <p>Anyone signed in can read everyone's sessions, hours and notes. That is the entire point of it — but it means your notes aren't a private diary. Write them like your mates are reading them, because they are.</p>
+        </div>
+        <div class="st-feat">
+          <div class="st-feat-title">🔒 Nobody can touch your data</div>
+          <p>Others can read your sessions; nobody can edit or delete them. That's enforced by the database itself, not just the interface. There's a one-click <strong>delete my account</strong> that wipes everything if you want out.</p>
+        </div>
+        <div class="st-feat">
+          <div class="st-feat-title">📏 It's a log, not a verdict</div>
+          <p>Hours logged aren't hours <em>learned</em>, and a big number on the board doesn't guarantee a big number in December. Use it to beat last week's you first, and the cohort second.</p>
+        </div>
+        <div class="st-feat">
+          <div class="st-feat-title">🤝 It's better with everyone on it</div>
+          <p>A leaderboard with four people is a group chat. With the cohort on it, it's the thing that keeps you at the desk on a Sunday. Send the link to whoever you sit next to.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="st-plug" style="margin-bottom:14px">
+      <span class="st-mark lg"></span>
+      <div class="st-plug-body"><strong><span class="st-days">—</span> days left.</strong> Everyone in this cohort is going to say they gave it everything. Only some of them will have the log to prove it.</div>
+      <a class="st-btn" href="https://calculator26.github.io/studytrack/" target="_blank" rel="noopener">Join Study Track →</a>
+    </div>
+
+  </div>
+
   <!-- Motivate tab removed — quote integrated into Timeline -->
 
   <div class="footer-note">
     Band 6 (90+) and Band 5 (80+) thresholds from Knox Grammar School HSC Headmaster's Reports (2023, 2024, 2025).<br>
     Term dates from knox.nsw.edu.au · Not affiliated with NESA or Knox Grammar School.<br>
-    Data saves automatically to your browser · Rankings can and do change significantly between now and the HSC.
+    Data saves automatically to your browser · Rankings can and do change significantly between now and the HSC.<br>
+    Track your study with the cohort at <a href="https://calculator26.github.io/studytrack/" target="_blank" rel="noopener" style="color:var(--st);font-weight:600">Study Track ↗</a>
   </div>
 </div>
 
@@ -2026,6 +2329,24 @@ function toggleTheme(){
   try{localStorage.setItem('knox26_theme',dark?'light':'dark');}catch(e){}
 }
 
+// ══════════════════════════════════════════
+// STUDY TRACK
+// ══════════════════════════════════════════
+// Fill every .st-days placeholder with the days remaining until the first HSC paper.
+function renderStudyTrack(){
+  const days=Math.max(0,Math.ceil((new Date('2026-10-13')-new Date())/86400000));
+  document.querySelectorAll('.st-days').forEach(el=>{el.textContent=days;});
+}
+
+// Jump to the Study Track tab from anywhere on the page.
+function goStudyTrack(){
+  const btn=document.getElementById('stTabBtn');
+  if(!btn) return;
+  btn.click();
+  btn.scrollIntoView({block:'nearest',inline:'center'});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
 function switchTab(id,btn){
   document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false');});
@@ -3222,7 +3543,9 @@ function toggleHowAcc(header){
   renderInsTable();
   renderTimeline();
   showQuote();
+  renderStudyTrack();
   setInterval(renderTimeline,60000);
+  setInterval(renderStudyTrack,60000);
   // Auto-sync ATAR subjects from Band 6 on load, then try to calculate
   syncSharedSubjects({render:false,recalculate:false});
   renderAtarSubjectsList();
